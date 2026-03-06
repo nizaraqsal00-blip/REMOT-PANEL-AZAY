@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>REMOTE BY AZAY</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* LOGIN FORM */
+        .login-box {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.5s ease;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        .input-group input:focus {
+            border-color: #667eea;
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102,126,234,0.4);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-align: center;
+            border: 1px solid #fcc;
+            display: none;
+        }
+
+        /* PANEL DASHBOARD */
+        .panel-box {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            display: none;
+            animation: slideUp 0.5s ease;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .panel-header h3 {
+            color: #333;
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .status-badge {
+            background: #4caf50;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-badge.offline {
+            background: #f44336;
+        }
+
+        .status-badge::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .feature-card.active {
+            border-color: #4caf50;
+            background: #f1f8e9;
+        }
+
+        .feature-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .feature-text h4 {
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .feature-text p {
+            color: #666;
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .percentage {
+            background: #e9ecef;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .toggle-switch {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .toggle-on {
+            background: #e8f5e9;
+            color: #4caf50;
+            border: 2px solid #4caf50;
+        }
+
+        .toggle-on.active {
+            background: #4caf50;
+            color: white;
+        }
+
+        .toggle-off {
+            background: #ffebee;
+            color: #f44336;
+            border: 2px solid #f44336;
+        }
+
+        .toggle-off.active {
+            background: #f44336;
+            color: white;
+        }
+
+        .server-info {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .server-info p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .server-info i {
+            color: #667eea;
+            width: 20px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            background: #dc3545;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- FORM LOGIN -->
+        <div class="login-box" id="loginBox">
+            <h2>⚡ REMOTE PANEL V1</h2>
+            <div class="error-message" id="errorMessage"></div>
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Masukkan username" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Masukkan password">
+            </div>
+            <button class="btn-login" onclick="handleLogin()">MASUK PANEL</button>
+        </div>
+
+        <!-- PANEL DASHBOARD -->
+        <div class="panel-box" id="panelBox">
+            <div class="panel-header">
+                <h3>CONTROL PANEL</h3>
+                <div class="status-badge" id="serverStatus">ONLINE</div>
+            </div>
+
+            <!-- EZ DRAG 60% -->
+            <div class="feature-card" id="cardEzDrag">
+                <div class="feature-info">
+                    <div class="feature-title">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-text">
+                            <h4>EZ DRAG</h4>
+                            <p>Mempermudah headshot saat drag</p>
+                        </div>
+                    </div>
+                    <span class="percentage">60%</span>
+                </div>
+                <div class="toggle-switch">
+                    <button class="toggle-btn toggle-on" id="ezDragOn" onclick="toggleFeature('ezDrag', true)">ON</button>
+                    <button class="toggle-btn toggle-off active" id="ezDragOff" onclick="toggleFeature('ezDrag', false)">OFF</button>
+                </div>
+            </div>
+
+            <!-- AIM LOCK 30% -->
+            <div class="feature-card" id="cardAimLock">
+                <div class="feature-info">
+                    <div class="feature-title">
+                        <div class="feature-icon">🔒</div>
+                        <div class="feature-text">
+                            <h4>AIM LOCK</h4>
+                            <p>Lock ke kepala (30% power)</p>
+                        </div>
+                    </div>
+                    <span class="percentage">30%</span>
+                </div>
+                <div class="toggle-switch">
+                    <button class="toggle-btn toggle-on" id="aimLockOn" onclick="toggleFeature('aimLock', true)">ON</button>
+                    <button class="toggle-btn toggle-off active" id="aimLockOff" onclick="toggleFeature('aimLock', false)">OFF</button>
+                </div>
+            </div>
+
+            <!-- STABILIZER -->
+            <div class="feature-card" id="cardStabilizer">
+                <div class="feature-info">
+                    <div class="feature-title">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-text">
+                            <h4>STABILIZER</h4>
+                            <p>Bantu stabilisasi saat drag</p>
+                        </div>
+                    </div>
+                    <span class="percentage">⚡</span>
+                </div>
+                <div class="toggle-switch">
+                    <button class="toggle-btn toggle-on" id="stabilizerOn" onclick="toggleFeature('stabilizer', true)">ON</button>
+                    <button class="toggle-btn toggle-off active" id="stabilizerOff" onclick="toggleFeature('stabilizer', false)">OFF</button>
+                </div>
+            </div>
+
+            <!-- SERVER INFO -->
+            <div class="server-info">
+                <p><i>🖥️</i> <span id="serverIP">192.168.1.100:3000</span></p>
+                <p><i>🕒</i> Last Update: <span id="lastUpdate">-</span></p>
+                <p><i>📱</i> Connected to Termux</p>
+            </div>
+
+            <button class="logout-btn" onclick="handleLogout()">KELUAR</button>
+        </div>
+    </div>
+
+    <script>
+        // Data login (hardcoded dulu)
+        const VALID_USERS = [
+            { username: 'azay', password: '666' },
+            { username: 'bree', password: 'gacor2026' },
+            { username: 'user', password: 'ffpanel' }
+        ];
+
+        let currentUser = null;
+        let featureStates = {
+            ezDrag: false,
+            aimLock: false,
+            stabilizer: false
+        };
+
+        // Cek apakah sudah login sebelumnya
+        window.onload = function() {
+            const savedSession = localStorage.getItem('ffPanelSession');
+            if (savedSession) {
+                currentUser = JSON.parse(savedSession);
+                showPanel();
+            }
+        };
+
+        // HANDLE LOGIN
+        function handleLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('errorMessage');
+
+            // Validasi input
+            if (!username || !password) {
+                showError('Username dan password wajib diisi!');
+                return;
+            }
+
+            // Cek login
+            const user = VALID_USERS.find(u => u.username === username && u.password === password);
+
+            if (user) {
+                // Login sukses
+                currentUser = user;
+                localStorage.setItem('ffPanelSession', JSON.stringify(user));
+                showPanel();
+                errorDiv.style.display = 'none';
+            } else {
+                // Login gagal
+                showError('Username atau password salah!');
+                document.getElementById('username').style.borderColor = '#f44336';
+                document.getElementById('password').style.borderColor = '#f44336';
+            }
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            
+            // Hilangkan error setelah 3 detik
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // TAMPILKAN PANEL
+        function showPanel() {
+            document.getElementById('loginBox').style.display = 'none';
+            document.getElementById('panelBox').style.display = 'block';
+            
+            // Simulasi dapat IP server
+            getServerIP();
+            
+            // Update tampilan fitur
+            updateFeatureUI();
+        }
+
+        // HANDLE LOGOUT
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('ffPanelSession');
+            document.getElementById('panelBox').style.display = 'none';
+            document.getElementById('loginBox').style.display = 'block';
+            
+            // Reset form
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('username').style.borderColor = '#e1e1e1';
+            document.getElementById('password').style.borderColor = '#e1e1e1';
+        }
+
+        // TOGGLE FITUR
+        function toggleFeature(feature, state) {
+            // Update state
+            featureStates[feature] = state;
+            
+            // Update UI
+            updateFeatureUI();
+            
+            // Kirim ke server (nanti diintegrasi dengan Termux)
+            sendToServer(feature, state);
+            
+            // Animasi klik
+            const card = document.getElementById(`card${feature.charAt(0).toUpperCase() + feature.slice(1)}`);
+            card.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                card.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        // UPDATE TAMPILAN FITUR
+        function updateFeatureUI() {
+            // EZ DRAG
+            updateButtonState('ezDrag', featureStates.ezDrag);
+            document.getElementById('cardEzDrag').className = featureStates.ezDrag ? 'feature-card active' : 'feature-card';
+            
+            // AIM LOCK
+            updateButtonState('aimLock', featureStates.aimLock);
+            document.getElementById('cardAimLock').className = featureStates.aimLock ? 'feature-card active' : 'feature-card';
+            
+            // STABILIZER
+            updateButtonState('stabilizer', featureStates.stabilizer);
+            document.getElementById('cardStabilizer').className = featureStates.stabilizer ? 'feature-card active' : 'feature-card';
+            
+            // Update timestamp
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString('id-ID');
+        }
+
+        function updateButtonState(feature, isOn) {
+            const onBtn = document.getElementById(feature + 'On');
+            const offBtn = document.getElementById(feature + 'Off');
+            
+            if (isOn) {
+                onBtn.classList.add('active');
+                offBtn.classList.remove('active');
+            } else {
+                onBtn.classList.remove('active');
+                offBtn.classList.add('active');
+            }
+        }
+
+        // SIMULASI KIRIM KE SERVER (nanti diganti dengan fetch ke Termux)
+        function sendToServer(feature, state) {
+            console.log(`[SERVER] Mengirim data: ${feature} = ${state}`);
+            
+            // Tampilkan status loading di server badge
+            document.getElementById('serverStatus').textContent = 'UPDATING...';
+            document.getElementById('serverStatus').className = 'status-badge';
+            
+            // Simulasi response dari server
+            setTimeout(() => {
+                document.getElementById('serverStatus').textContent = 'ONLINE';
+                document.getElementById('serverStatus').className = 'status-badge';
+                
+                // Notifikasi kecil (simulasi)
+                showToast(`${feature} ${state ? 'ON' : 'OFF'}`);
+            }, 500);
+        }
+
+        // DAPATKAN IP SERVER (simulasi)
+        function getServerIP() {
+            // Di sini nanti bisa pake API untuk dapat IP public
+            // Untuk sekarang kita pake IP lokal
+            document.getElementById('serverIP').textContent = window.location.host || 'localhost:3000';
+        }
+
+        // TOAST NOTIFICATION
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.textContent = message;
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #333;
+                color: white;
+                padding: 12px 24px;
+                border-radius: 30px;
+                font-size: 14px;
+                z-index: 9999;
+                animation: slideUp 0.3s ease;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 2000);
+        }
+
+        // ENTER KEY UNTUK LOGIN
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                if (document.getElementById('loginBox').style.display !== 'none') {
+                    handleLogin();
+                }
+            }
+        });
+
+        // CUSTOM USERNAME BUAT DEMO
+        // Tambahan: double click title buat liat user demo
+        document.querySelector('h2').addEventListener('dblclick', function() {
+            alert('Demo Users:\nadmin:admin123\nbree:gacor2026\nuser:ffpanel');
+        });
+    </script>
+</body>
+</html>
